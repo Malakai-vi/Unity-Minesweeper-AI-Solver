@@ -8,7 +8,8 @@ using UnityEngine;
 public enum BotDifficulty
 {
     Random,
-    Logical
+    Logical,
+    Probabilistic
 }
 
 public class MinesweeperBot : MonoBehaviour
@@ -23,6 +24,7 @@ public class MinesweeperBot : MonoBehaviour
     [SerializeField] private float delayBetweenMoves = 0.75f;
 
     private Coroutine botCoroutine;
+    private MinesweeperProbabilitySolver probabilitySolver = new MinesweeperProbabilitySolver();
 
 
     
@@ -77,7 +79,10 @@ public class MinesweeperBot : MonoBehaviour
             {
                 actionPerformed = PlayLogicalMove();
             }
-
+            else if (difficulty == BotDifficulty.Probabilistic)
+            {
+                actionPerformed = PlayProbabilisticMove();
+            }
             if (!actionPerformed)
             {
                 Debug.Log("El bot no encuentra más movimientos.");
@@ -87,7 +92,6 @@ public class MinesweeperBot : MonoBehaviour
 
         botCoroutine = null;
     }
-
 
     // Juego Aleatorio
     private bool PlayRandomMove()
@@ -261,6 +265,37 @@ public class MinesweeperBot : MonoBehaviour
     public void SetDifficulty(BotDifficulty newDifficulty)
     {
         difficulty = newDifficulty;
+    }
+
+    //Juego Basado en Probabilidades
+    private bool PlayProbabilisticMove()
+    {
+        bool foundCell = probabilitySolver.TryGetSafestCell(
+            board,
+            out Vector2Int selectedCell,
+            out double probability
+            );
+
+        if (!foundCell)
+        {
+            Debug.Log("No he completado el análisis. Movimiento aleatorio");
+
+            return PlayRandomMove();
+        }
+
+        Debug.Log(
+            $"Bot probabilísitco: fila {selectedCell.x}, " +
+            $"columna {selectedCell.y}" +
+            $"Riesgo estimado: {probability:P2}"
+            );
+
+        //Seguridad de Mina
+        if(probability >= 0.99999)
+        {
+            return board.FlagCell(selectedCell.x, selectedCell.y);
+        }
+
+        return board.RevealCell(selectedCell.x, selectedCell.y);
     }
 
 
