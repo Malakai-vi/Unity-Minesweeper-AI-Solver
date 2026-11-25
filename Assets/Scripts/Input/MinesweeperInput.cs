@@ -33,7 +33,7 @@ public class MinesweeperInput : MonoBehaviour
         if (!context.performed)
             return;
 
-        Debug.Log("Se ha detectado el botón derecho del ratón.");
+        Debug.Log("The right mouse button has been detected.");
 
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();

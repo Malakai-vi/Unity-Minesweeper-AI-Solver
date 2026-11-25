@@ -268,7 +268,7 @@ public class MinesweeperBoard : MonoBehaviour
             ChangeState(MinesweeperState.Lost);
             RevealAllMines();
 
-            Debug.Log("¡DERROTA! Has encontrado una mina.");
+            Debug.Log("DEFEAT! You've struck a mine.");
             return true;
         }
 
@@ -401,7 +401,7 @@ public class MinesweeperBoard : MonoBehaviour
         }
 
         ChangeState(MinesweeperState.Won);
-        Debug.Log("¡VICTORIA! Has descubierto todas las celdas seguras.");
+        Debug.Log("VICTORY! You have discovered all the secure cells.");
     }
 
 

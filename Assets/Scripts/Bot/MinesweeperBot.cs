@@ -35,7 +35,7 @@ public class MinesweeperBot : MonoBehaviour
 
         if (board == null)
         {
-            Debug.LogError("No se ha asignado MinesweeperBoard al bot.");
+            Debug.LogError("MinesweeperBoard has not been assigned to the bot.");
             return;
         }
 
@@ -85,7 +85,7 @@ public class MinesweeperBot : MonoBehaviour
             }
             if (!actionPerformed)
             {
-                Debug.Log("El bot no encuentra más movimientos.");
+                Debug.Log("The bot can not find any more moves.");
                 break;
             }
         }
@@ -216,15 +216,15 @@ public class MinesweeperBot : MonoBehaviour
         foreach (Vector2Int position in safeCells)
         {
             Debug.Log(
-                $"Bot lógico: celda segura en " +
-                $"fila {position.x}, columna {position.y}"
+                $"Logical Bot: safe cell in " +
+                $"row {position.x}, column {position.y}"
             );
 
             return board.RevealCell(position.x, position.y);
         }
 
         // Si no encuentra ninguna deducción, recurre al azar.
-        Debug.Log("Bot lógico: no hay deducciones. Movimiento aleatorio.");
+        Debug.Log("Logical Bot: There are no deductions. Random movement.");
 
         return PlayRandomMove();
     }
@@ -278,15 +278,15 @@ public class MinesweeperBot : MonoBehaviour
 
         if (!foundCell)
         {
-            Debug.Log("No he completado el análisis. Movimiento aleatorio");
+            Debug.Log("I have not completed the analysis. Random movement.");
 
             return PlayRandomMove();
         }
 
         Debug.Log(
-            $"Bot probabilísitco: fila {selectedCell.x}, " +
-            $"columna {selectedCell.y}" +
-            $"Riesgo estimado: {probability:P2}"
+            $"Probabilistic bot: row {selectedCell.x}, " +
+            $"column {selectedCell.y}" +
+            $"Estimated risk: {probability:P2}"
             );
 
         //Seguridad de Mina

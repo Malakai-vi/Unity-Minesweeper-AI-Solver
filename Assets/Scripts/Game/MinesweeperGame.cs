@@ -69,7 +69,7 @@ public class MinesweeperGame : MonoBehaviour
         modeDropdown.AddOptions(
             new System.Collections.Generic.List<string>
             {
-                "Jugador",
+                "Player",
                 "Bot"
             }
         );
@@ -83,9 +83,9 @@ public class MinesweeperGame : MonoBehaviour
         difficultyDropdown.AddOptions(
             new System.Collections.Generic.List<string>
             {
-        "Nivel 1 - Aleatorio",
-        "Nivel 2 - Lógico",
-        "Nivel 3 - Probabilístico"
+        "Lvl 1 Random",
+        "Lvl 2 Logical",
+        "Lvl 3 Probabilistic"
             }
         );
 
@@ -138,13 +138,13 @@ public class MinesweeperGame : MonoBehaviour
             !int.TryParse(columnsInput.text, out int columns) ||
             !int.TryParse(minesInput.text, out int mines))
         {
-            ShowStatus("Introduce números enteros válidos.");
+            ShowStatus("Enter valid integers.");
             return;
         }
 
         if (rows < 1 || columns < 1)
         {
-            ShowStatus("Las filas y columnas deben ser mayores que cero.");
+            ShowStatus("Rows and columns must be greater than zero.");
             return;
         }
 
@@ -153,8 +153,8 @@ public class MinesweeperGame : MonoBehaviour
         if (mines < 0 || mines >= totalCells)
         {
             ShowStatus(
-                "Las minas deben ser como mínimo 0 y menores " +
-                "que el número total de celdas."
+                "The mines must be at least 0 and less " +
+                "than the total number of cells."
             );
             return;
         }
@@ -162,7 +162,7 @@ public class MinesweeperGame : MonoBehaviour
         // Creamos el tablero con los valores elegidos.
         if (!board.Initialize(rows, columns, mines))
         {
-            ShowStatus("No se ha podido crear el tablero. Revisa la consola.");
+            ShowStatus("The board could not be created. Check the console.");
             return;
         }
 
@@ -188,8 +188,8 @@ public class MinesweeperGame : MonoBehaviour
         if (statusText != null)
         {
             statusText.text = isPlayerMode
-                ? "Turno del jugador"
-                : "Modo bot seleccionado";
+                ? "Player's turn"
+                : "Selected bot mode";
         }
 
         if (CurrentMode == GameMode.Bot)
@@ -220,7 +220,7 @@ public class MinesweeperGame : MonoBehaviour
             }
             else
             {
-                Debug.LogError("No se ha asignado el bot en el Inspector.");
+                Debug.LogError("The bot has not been assigned in the Inspector.");
             }
         }
     }
@@ -289,14 +289,14 @@ public class MinesweeperGame : MonoBehaviour
             case MinesweeperState.Playing:
 
                 statusText.text = CurrentMode == GameMode.Player
-                    ? "Turno del jugador"
-                    : "Turno del bot";
+                    ? "Player's turn"
+                    : "Selected bot mode";
 
                 break;
 
             case MinesweeperState.Won:
 
-                statusText.text = "¡VICTORIA! Has ganado la partida.";
+                statusText.text = "VICTORY! You have won the game.";
 
                 if (minesweeperInput != null)
                     minesweeperInput.enabled = false;
@@ -305,7 +305,7 @@ public class MinesweeperGame : MonoBehaviour
 
             case MinesweeperState.Lost:
 
-                statusText.text = "¡DERROTA! Has encontrado una mina.";
+                statusText.text = "DEFEAT! You've struck a mine.";
 
                 if (minesweeperInput != null)
                     minesweeperInput.enabled = false;
@@ -318,13 +318,13 @@ public class MinesweeperGame : MonoBehaviour
     private void OnCountersChanged(int mines, int flags, int remaining)
     {
         if (mineCountText != null)
-            mineCountText.text = $"Minas: {mines}";
+            mineCountText.text = $"Mines: {mines}";
 
         if (flagCountText != null)
-            flagCountText.text = $"Banderas: {flags}";
+            flagCountText.text = $"Flags: {flags}";
 
         if (remainingFlagsText != null)
-            remainingFlagsText.text = $"Restantes: {remaining}";
+            remainingFlagsText.text = $"Remaining: {remaining}";
     }
 
 

@@ -81,7 +81,7 @@ public class MinesweeperCell : MonoBehaviour
     {
         if (count < 0 || count > 8)
         {
-            Debug.LogError("Número de minas adyacentes no válido.");
+            Debug.LogError("Invalid number of adjacent mines.");
             return;
         }
         AdjacentMines = count;
