@@ -7,7 +7,7 @@ A modular 3D/2.5D implementation of classic Minesweeper built in **Unity (C#)** 
 ---
 
 ## 🎮 Play & Demo
-* **Play in Browser (WebGL):** [Play on Itch.io](https://malakai-vi.itch.io) 
+* **Play in Browser (WebGL):** [Play on Itch.io](https://malakai-vi.itch.io/minesweeper-ai-unity-tech-demo) 
 * **Engine:** Unity (URP) | **Language:** C#
 
 ---
