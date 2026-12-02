@@ -73,3 +73,7 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Third-party Asset Store packages (excluded from public repo)
+/[Aa]ssets/BTM_Assets/
+/[Aa]ssets/BTM_Assets.meta
